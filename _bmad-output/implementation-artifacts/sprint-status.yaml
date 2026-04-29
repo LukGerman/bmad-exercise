@@ -1,0 +1,84 @@
+# generated: 2026-04-29
+# last_updated: 2026-04-29
+# project: bmad-exercise
+# project_key: NOKEY
+# tracking_system: file-system
+# story_location: _bmad-output/implementation-artifacts
+
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+#
+# Epic Status Transitions:
+#   - backlog → in-progress: Automatically when first story is created (via create-story)
+#   - in-progress → done: Manually when all stories reach 'done' status
+#
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - ready-for-dev: Story file created in stories folder
+#   - in-progress: Developer actively working on implementation
+#   - review: Ready for code review (via Dev's code-review workflow)
+#   - done: Story completed
+#
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - done: Retrospective has been completed
+#
+# WORKFLOW NOTES:
+# ===============
+# - Epic transitions to 'in-progress' automatically when first story is created
+# - Stories can be worked in parallel if team capacity allows
+# - Developer typically creates next story after previous one is 'done' to incorporate learnings
+# - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
+
+generated: 2026-04-29
+last_updated: 2026-04-29
+project: bmad-exercise
+project_key: NOKEY
+tracking_system: file-system
+story_location: _bmad-output/implementation-artifacts
+
+development_status:
+  # ─── Epic 1: Project Foundation ───────────────────────────────────────────
+  epic-1: in-progress
+  1-1-project-scaffolding: review
+  1-2-backend-data-model-and-migrations: backlog
+  1-3-health-check-endpoint: backlog
+  1-4-docker-compose-dev-setup: backlog
+  1-5-tailwind-design-token-system: backlog
+  1-6-playwright-e2e-test-infrastructure: backlog
+  epic-1-retrospective: optional
+
+  # ─── Epic 2: Task Capture & Persistence ───────────────────────────────────
+  epic-2: backlog
+  2-1-todo-crud-api-get-post: backlog
+  2-2-frontend-api-service-and-tanstack-query-setup: backlog
+  2-3-todoinput-component-and-create-flow: backlog
+  2-4-todolist-and-todoitem-basic-components: backlog
+  epic-2-retrospective: optional
+
+  # ─── Epic 3: Full Task Lifecycle ──────────────────────────────────────────
+  epic-3: backlog
+  3-1-todo-patch-and-delete-api: backlog
+  3-2-complete-todo-interaction: backlog
+  3-3-delete-todo-interaction-and-ephemeralcopy: backlog
+  epic-3-retrospective: optional
+
+  # ─── Epic 4: Resilient & Polished Experience ──────────────────────────────
+  epic-4: backlog
+  4-1-empty-loading-and-error-states: backlog
+  4-3-responsive-layout-and-visual-polish: backlog
+  4-4-wcag-2-1-aa-accessibility-audit: backlog
+  4-5-playwright-e2e-test-suite: backlog
+  epic-4-retrospective: optional
+
+  # ─── Epic 5: Quality Assurance Activities ─────────────────────────────────
+  epic-5: backlog
+  5-1-test-coverage-analysis: backlog
+  5-2-performance-testing: backlog
+  5-3-accessibility-testing: backlog
+  5-4-security-review: backlog
+  epic-5-retrospective: optional

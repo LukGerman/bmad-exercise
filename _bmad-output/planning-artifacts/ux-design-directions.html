@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Todo App — Design Direction Showcase</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* ── Tokens ─────────────────────────────────────────────── */
+  :root {
+    --bg:           #F5F0E8;
+    --surface:      #EDE8DF;
+    --border:       #D4CEC4;
+    --ink:          #2C2A25;
+    --ink-faded:    #7A7469;
+    --ink-muted:    #B0A99F;
+    --moss:         #5A7A5A;
+    --terracotta:   #8B4A3A;
+    --sage:         #7A9A7A;
+    --font:         'Lora', Georgia, serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #2C2A25;
+    font-family: var(--font);
+    color: var(--ink);
+    padding: 40px 24px 80px;
+  }
+
+  h1 {
+    font-family: var(--font);
+    color: var(--bg);
+    font-size: 1.1rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    text-align: center;
+    margin-bottom: 8px;
+    opacity: 0.7;
+  }
+  .subtitle {
+    color: var(--ink-muted);
+    font-size: 0.8rem;
+    text-align: center;
+    margin-bottom: 48px;
+    font-style: italic;
+  }
+
+  /* ── Nav ─────────────────────────────────────────────────── */
+  .nav {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+  }
+  .nav button {
+    background: transparent;
+    border: 1px solid #4a4740;
+    color: #b0a99f;
+    font-family: var(--font);
+    font-size: 0.8rem;
+    padding: 6px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .nav button:hover,
+  .nav button.active {
+    background: var(--bg);
+    color: var(--ink);
+    border-color: var(--bg);
+  }
+
+  /* ── Direction panels ────────────────────────────────────── */
+  .direction {
+    display: none;
+    gap: 32px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadein 0.3s ease;
+  }
+  .direction.visible { display: flex; }
+
+  @keyframes fadein { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  .panel {
+    background: var(--bg);
+    border-radius: 12px;
+    overflow: hidden;
+    width: 340px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.25);
+  }
+  .panel-label {
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    opacity: 0.85;
+  }
+  .panel-state {
+    color: var(--ink-faded);
+    font-size: 0.65rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 4px 16px 8px;
+    background: var(--ink);
+    opacity: 0.6;
+  }
+  .app-inner { padding: 24px; }
+
+
+  /* ══════════════════════════════════════════════════════════
+     DIRECTION A — Centred, airy, single column
+  ══════════════════════════════════════════════════════════ */
+  .dir-a .app-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--ink);
+    text-align: center;
+    margin-bottom: 24px;
+    letter-spacing: 0.02em;
+  }
+  .dir-a .input-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .dir-a textarea {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-family: var(--font);
+    font-size: 1rem;
+    color: var(--ink);
+    resize: none;
+    line-height: 1.6;
+    outline: none;
+    min-height: 52px;
+  }
+  .dir-a textarea:focus { border-color: var(--moss); box-shadow: 0 0 0 2px rgba(90,122,90,0.2); }
+  .dir-a .hint {
+    font-size: 0.7rem;
+    color: var(--ink-muted);
+    text-align: right;
+    font-style: italic;
+  }
+  .dir-a .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .dir-a .task {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .dir-a .task:last-child { border-bottom: none; }
+  .dir-a .checkbox {
+    width: 18px; height: 18px;
+    border: 1.5px solid var(--border);
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    cursor: pointer;
+    position: relative;
+  }
+  .dir-a .checkbox.checked {
+    background: var(--moss);
+    border-color: var(--moss);
+  }
+  .dir-a .checkbox.checked::after {
+    content: '';
+    position: absolute;
+    left: 4px; top: 1px;
+    width: 8px; height: 5px;
+    border-left: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+    transform: rotate(-45deg);
+  }
+  .dir-a .task-text { font-size: 1rem; color: var(--ink); line-height: 1.6; flex: 1; }
+  .dir-a .task-text.done {
+    text-decoration: line-through;
+    color: var(--ink-muted);
+    opacity: 0.6;
+  }
+  .dir-a .delete-btn {
+    opacity: 0;
+    font-size: 0.75rem;
+    color: var(--terracotta);
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-top: 3px;
+    padding: 2px 4px;
+    border-radius: 3px;
+    border: none;
+    background: none;
+    font-family: var(--font);
+  }
+  .dir-a .task:hover .delete-btn { opacity: 1; }
+  .dir-a .ephemeral {
+    font-size: 0.75rem;
+    color: var(--sage);
+    font-style: italic;
+    text-align: center;
+    padding: 8px 0;
+    animation: fadeout 2s ease forwards;
+  }
+  @keyframes fadeout { 0%{opacity:1} 70%{opacity:1} 100%{opacity:0} }
+
+  /* Empty state */
+  .dir-a .empty {
+    text-align: center;
+    padding: 32px 0 16px;
+    color: var(--ink-faded);
+    font-style: italic;
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+
+  /* ══════════════════════════════════════════════════════════
+     DIRECTION B — Left-anchored, document feel, no title
+  ══════════════════════════════════════════════════════════ */
+  .dir-b .app-inner { padding: 20px 20px 24px; }
+  .dir-b textarea {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    padding: 10px 0;
+    font-family: var(--font);
+    font-size: 1rem;
+    color: var(--ink);
+    resize: none;
+    line-height: 1.6;
+    outline: none;
+    min-height: 44px;
+    margin-bottom: 20px;
+  }
+  .dir-b textarea:focus { border-bottom-color: var(--moss); }
+  .dir-b .task {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+  }
+  .dir-b .bullet {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--border);
+    flex-shrink: 0;
+    margin-top: 8px;
+  }
+  .dir-b .task.done .bullet { background: var(--moss); }
+  .dir-b .task-text { font-size: 1rem; color: var(--ink); line-height: 1.6; flex: 1; }
+  .dir-b .task.done .task-text {
+    text-decoration: line-through;
+    color: var(--ink-muted);
+    opacity: 0.55;
+  }
+  .dir-b .delete-btn {
+    opacity: 0;
+    font-size: 0.7rem;
+    color: var(--terracotta);
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-top: 3px;
+    border: none;
+    background: none;
+    font-family: var(--font);
+  }
+  .dir-b .task:hover .delete-btn { opacity: 1; }
+  .dir-b .ephemeral {
+    font-size: 0.72rem;
+    color: var(--sage);
+    font-style: italic;
+    padding: 6px 0;
+    opacity: 0.9;
+  }
+  .dir-b .empty {
+    padding: 24px 0 8px;
+    color: var(--ink-muted);
+    font-style: italic;
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+
+
+  /* ══════════════════════════════════════════════════════════
+     DIRECTION C — Card-based tasks, more spacious
+  ══════════════════════════════════════════════════════════ */
+  .dir-c .app-title {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--ink-faded);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .dir-c textarea {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-family: var(--font);
+    font-size: 0.95rem;
+    color: var(--ink);
+    resize: none;
+    line-height: 1.6;
+    outline: none;
+    min-height: 54px;
+    margin-bottom: 20px;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .dir-c textarea:focus { border-color: var(--moss); box-shadow: 0 0 0 3px rgba(90,122,90,0.15); }
+  .dir-c .task-card {
+    background: var(--surface);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    border: 1px solid transparent;
+    transition: border-color 0.15s;
+  }
+  .dir-c .task-card:hover { border-color: var(--border); }
+  .dir-c .checkbox {
+    width: 18px; height: 18px;
+    border: 1.5px solid var(--border);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 2px;
+    cursor: pointer;
+    position: relative;
+  }
+  .dir-c .checkbox.checked { background: var(--moss); border-color: var(--moss); }
+  .dir-c .checkbox.checked::after {
+    content: '';
+    position: absolute;
+    left: 4px; top: 1px;
+    width: 8px; height: 5px;
+    border-left: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+    transform: rotate(-45deg);
+  }
+  .dir-c .task-text { font-size: 0.95rem; color: var(--ink); line-height: 1.6; flex: 1; }
+  .dir-c .task-card.done .task-text {
+    text-decoration: line-through;
+    color: var(--ink-muted);
+    opacity: 0.55;
+  }
+  .dir-c .delete-btn {
+    opacity: 0;
+    font-size: 0.7rem;
+    color: var(--terracotta);
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-top: 3px;
+    border: none;
+    background: none;
+    font-family: var(--font);
+  }
+  .dir-c .task-card:hover .delete-btn { opacity: 1; }
+  .dir-c .ephemeral {
+    font-size: 0.72rem;
+    color: var(--sage);
+    font-style: italic;
+    padding: 6px 14px;
+    opacity: 0.9;
+  }
+  .dir-c .empty {
+    text-align: center;
+    padding: 32px 0 16px;
+    color: var(--ink-faded);
+    font-style: italic;
+    font-size: 0.9rem;
+    line-height: 1.8;
+  }
+
+
+  /* ── Direction label strip ────────────────────────────────── */
+  .direction-header {
+    color: #b0a99f;
+    font-size: 0.75rem;
+    text-align: center;
+    margin-bottom: 24px;
+    letter-spacing: 0.04em;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+
+<h1>Todo App — Design Direction Showcase</h1>
+<p class="subtitle">Ancient-nature · Parchment palette · Lora typeface · WCAG 2.1 AA</p>
+
+<nav class="nav">
+  <button class="active" onclick="show('A', this)">A — Centred &amp; Airy</button>
+  <button onclick="show('B', this)">B — Document Feel</button>
+  <button onclick="show('C', this)">C — Card-based</button>
+</nav>
+
+
+<!-- ═══════════════ DIRECTION A ═══════════════ -->
+<div id="dir-A" class="direction visible">
+  <div class="direction-header">Centred layout · Rounded checkbox · Subtle input card · Horizontal divider between input and list</div>
+
+  <!-- Empty state -->
+  <div class="panel dir-a">
+    <div class="panel-label">Direction A</div>
+    <div class="panel-state">State: Empty</div>
+    <div class="app-inner">
+      <div class="app-title">Things to tend</div>
+      <div class="input-wrap">
+        <textarea placeholder="What needs doing? Press Enter to add…" rows="2"></textarea>
+        <div class="hint">Enter to add &nbsp;·&nbsp; Shift+Enter for new line</div>
+      </div>
+      <hr class="divider">
+      <div class="empty">
+        The list is bare.<br>A good place to begin.
+      </div>
+    </div>
+  </div>
+
+  <!-- Populated state -->
+  <div class="panel dir-a">
+    <div class="panel-label">Direction A</div>
+    <div class="panel-state">State: Populated</div>
+    <div class="app-inner">
+      <div class="app-title">Things to tend</div>
+      <div class="input-wrap">
+        <textarea placeholder="What needs doing? Press Enter to add…" rows="2"></textarea>
+        <div class="hint">Enter to add &nbsp;·&nbsp; Shift+Enter for new line</div>
+      </div>
+      <hr class="divider">
+      <div class="task">
+        <div class="checkbox checked"></div>
+        <span class="task-text done">Write morning pages</span>
+        <button class="delete-btn">remove</button>
+      </div>
+      <div class="task">
+        <div class="checkbox"></div>
+        <span class="task-text">Reply to Marta re: the proposal<br><span style="color:var(--ink-faded);font-size:0.9rem">Mention the revised timeline</span></span>
+        <button class="delete-btn">remove</button>
+      </div>
+      <div class="task">
+        <div class="checkbox"></div>
+        <span class="task-text">Buy lentils, olive oil, good bread</span>
+        <button class="delete-btn">remove</button>
+      </div>
+      <div class="task">
+        <div class="checkbox"></div>
+        <span class="task-text">Read the chapter on attention</span>
+        <button class="delete-btn">remove</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Deletion moment -->
+  <div class="panel dir-a">
+    <div class="panel-label">Direction A</div>
+    <div class="panel-state">State: Deletion micro-copy</div>
+    <div class="app-inner">
+      <div class="app-title">Things to tend</div>
+      <div class="input-wrap">
+        <textarea placeholder="What needs doing? Press Enter to add…" rows="2"></textarea>
+        <div class="hint">Enter to add &nbsp;·&nbsp; Shift+Enter for new line</div>
+      </div>
+      <hr class="divider">
+      <div class="ephemeral">Gone, as all things are.</div>
+      <div class="task">
+        <div class="checkbox"></div>
+        <span class="task-text">Reply to Marta re: the proposal<br><span style="color:var(--ink-faded);font-size:0.9rem">Mention the revised timeline</span></span>
+        <button class="delete-btn">remove</button>
+      </div>
+      <div class="task">
+        <div class="checkbox"></div>
+        <span class="task-text">Buy lentils, olive oil, good bread</span>
+        <button class="delete-btn">remove</button>
+      </div>
+      <div class="task">
+        <div class="checkbox"></div>
+        <span class="task-text">Read the chapter on attention</span>
+        <button class="delete-btn">remove</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════ DIRECTION B ═══════════════ -->
+<div id="dir-B" class="direction">
+  <div class="direction-header">No app title · Borderless underline input · Bullet markers instead of checkbox · Pure document feel</div>
+
+  <!-- Empty state -->
+  <div class="panel dir-b">
+    <div class="panel-label">Direction B</div>
+    <div class="panel-state">State: Empty</div>
+    <div class="app-inner">
+      <textarea placeholder="Begin here…"></textarea>
+      <div class="empty">
+        Nothing yet. The page waits.
+      </div>
+    </div>
+  </div>
+
+  <!-- Populated state -->
+  <div class="panel dir-b">
+    <div class="panel-label">Direction B</div>
+    <div class="panel-state">State: Populated</div>
+    <div class="app-inner">
+      <textarea placeholder="Begin here…"></textarea>
+      <div class="task done">
+        <div class="bullet"></div>
+        <span class="task-text">Write morning pages</span>
+        <button class="delete-btn">×</button>
+      </div>
+      <div class="task">
+        <div class="bullet"></div>
+        <span class="task-text">Reply to Marta re: the proposal<br><span style="color:var(--ink-faded);font-size:0.9rem">Mention the revised timeline</span></span>
+        <button class="delete-btn">×</button>
+      </div>
+      <div class="task">
+        <div class="bullet"></div>
+        <span class="task-text">Buy lentils, olive oil, good bread</span>
+        <button class="delete-btn">×</button>
+      </div>
+      <div class="task">
+        <div class="bullet"></div>
+        <span class="task-text">Read the chapter on attention</span>
+        <button class="delete-btn">×</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Deletion moment -->
+  <div class="panel dir-b">
+    <div class="panel-label">Direction B</div>
+    <div class="panel-state">State: Deletion micro-copy</div>
+    <div class="app-inner">
+      <textarea placeholder="Begin here…"></textarea>
+      <div class="ephemeral">Gone, as all things are.</div>
+      <div class="task">
+        <div class="bullet"></div>
+        <span class="task-text">Reply to Marta re: the proposal<br><span style="color:var(--ink-faded);font-size:0.9rem">Mention the revised timeline</span></span>
+        <button class="delete-btn">×</button>
+      </div>
+      <div class="task">
+        <div class="bullet"></div>
+        <span class="task-text">Buy lentils, olive oil, good bread</span>
+        <button class="delete-btn">×</button>
+      </div>
+      <div class="task">
+        <div class="bullet"></div>
+        <span class="task-text">Read the chapter on attention</span>
+        <button class="delete-btn">×</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════ DIRECTION C ═══════════════ -->
+<div id="dir-C" class="direction">
+  <div class="direction-header">Small uppercase label · Input with shadow · Tasks as individual cards · Circular checkbox</div>
+
+  <!-- Empty state -->
+  <div class="panel dir-c">
+    <div class="panel-label">Direction C</div>
+    <div class="panel-state">State: Empty</div>
+    <div class="app-inner">
+      <div class="app-title">TO TEND</div>
+      <textarea placeholder="What needs doing?"></textarea>
+      <div class="empty">
+        The grove is quiet.<br>Plant the first seed.
+      </div>
+    </div>
+  </div>
+
+  <!-- Populated state -->
+  <div class="panel dir-c">
+    <div class="panel-label">Direction C</div>
+    <div class="panel-state">State: Populated</div>
+    <div class="app-inner">
+      <div class="app-title">TO TEND</div>
+      <textarea placeholder="What needs doing?"></textarea>
+      <div class="task-card done">
+        <div class="checkbox checked"></div>
+        <span class="task-text">Write morning pages</span>
+        <button class="delete-btn">remove</button>
+      </div>
+      <div class="task-card">
+        <div class="checkbox"></div>
+        <span class="task-text">Reply to Marta re: the proposal<br><span style="color:var(--ink-faded);font-size:0.9rem">Mention the revised timeline</span></span>
+        <button class="delete-btn">remove</button>
+      </div>
+      <div class="task-card">
+        <div class="checkbox"></div>
+        <span class="task-text">Buy lentils, olive oil, good bread</span>
+        <button class="delete-btn">remove</button>
+      </div>
+      <div class="task-card">
+        <div class="checkbox"></div>
+        <span class="task-text">Read the chapter on attention</span>
+        <button class="delete-btn">remove</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Deletion moment -->
+  <div class="panel dir-c">
+    <div class="panel-label">Direction C</div>
+    <div class="panel-state">State: Deletion micro-copy</div>
+    <div class="app-inner">
+      <div class="app-title">TO TEND</div>
+      <textarea placeholder="What needs doing?"></textarea>
+      <div class="ephemeral">Gone, as all things are.</div>
+      <div class="task-card">
+        <div class="checkbox"></div>
+        <span class="task-text">Reply to Marta re: the proposal<br><span style="color:var(--ink-faded);font-size:0.9rem">Mention the revised timeline</span></span>
+        <button class="delete-btn">remove</button>
+      </div>
+      <div class="task-card">
+        <div class="checkbox"></div>
+        <span class="task-text">Buy lentils, olive oil, good bread</span>
+        <button class="delete-btn">remove</button>
+      </div>
+      <div class="task-card">
+        <div class="checkbox"></div>
+        <span class="task-text">Read the chapter on attention</span>
+        <button class="delete-btn">remove</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.direction').forEach(d => d.classList.remove('visible'));
+  document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('dir-' + id).classList.add('visible');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>

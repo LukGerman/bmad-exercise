@@ -1,0 +1,10 @@
+version: "3.9"
+
+services:
+  frontend:
+    volumes:
+      - ./frontend/src:/app/src  # hot reload placeholder
+
+  backend:
+    volumes:
+      - ./backend:/app  # hot reload placeholder
